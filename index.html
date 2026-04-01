@@ -41,13 +41,22 @@
 
         .bouquet {
             display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 15px;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
             position: relative;
             z-index: 10;
-            min-height: 450px;
-            perspective: 1000px;
+            min-height: 600px;
+            perspective: 1200px;
+        }
+
+        .flower-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 25px;
+            width: 100%;
+            max-width: 500px;
         }
 
         .tulip {
@@ -61,27 +70,36 @@
         }
 
         .tulip:hover .stem {
-            filter: drop-shadow(0 0 20px rgba(74, 124, 79, 0.6));
+            filter: drop-shadow(0 0 25px rgba(74, 124, 79, 0.7));
         }
 
+        /* ULTRA-REALISTIC STEM */
         .stem {
             width: 3px;
-            height: 220px;
-            background: linear-gradient(to top, #2a5530, #4a7c4f, #68a56a);
+            height: 280px;
+            background: 
+                linear-gradient(to top, #1f3a24 0%, #2a5530 20%, #4a7c4f 50%, #68a56a 80%, #8bc48f 100%);
             border-radius: 2px 2px 0 0;
             position: relative;
-            filter: drop-shadow(0 6px 20px rgba(0,0,0,0.4));
+            filter: drop-shadow(0 8px 25px rgba(0,0,0,0.5));
             transform-origin: bottom center;
         }
 
+        /* Realistic stem texture & veins */
         .stem::before {
             content: '';
             position: absolute;
             left: 50%;
             top: 0;
-            width: 1px;
+            width: 1.5px;
             height: 100%;
-            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.3), transparent);
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(255,255,255,0.4) 10%, 
+                rgba(255,255,255,0.2) 20%,
+                transparent 30%,
+                rgba(255,255,255,0.3) 50%,
+                transparent 70%);
             transform: translateX(-50%);
             border-radius: 1px;
         }
@@ -89,114 +107,170 @@
         .stem::after {
             content: '';
             position: absolute;
-            width: 120%;
+            width: 130%;
             height: 100%;
-            left: -10%;
-            background: linear-gradient(90deg, transparent 48%, rgba(255,255,255,0.1) 50%, transparent 52%);
-            animation: sway 6s ease-in-out infinite;
+            left: -15%;
+            background: linear-gradient(90deg, 
+                transparent 45%, 
+                rgba(255,255,255,0.15) 49%, 
+                rgba(255,255,255,0.25) 50%, 
+                rgba(255,255,255,0.15) 51%, 
+                transparent 55%);
+            animation: sway 7s ease-in-out infinite;
             border-radius: 2px;
         }
 
+        /* ULTRA-REALISTIC LEAVES */
         .leaf {
             position: absolute;
-            background: linear-gradient(135deg, #3a6b3d, #5a8b5e, #6ea872);
-            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
-            border-radius: 40% 0 70% 0;
-            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: linear-gradient(145deg, #3a6b3d, #5a8b5e, #6ea872, #8bc48f);
+            filter: drop-shadow(0 6px 20px rgba(0,0,0,0.4));
+            border-radius: 45% 0 75% 0;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leaf::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.4) 0%, transparent 60%);
+            border-radius: 50%;
+            opacity: 0.7;
         }
 
         .leaf.first {
-            bottom: 120px;
-            left: -18px;
-            width: 35px;
-            height: 65px;
-            transform: rotate(-20deg) skewY(-5deg);
+            bottom: 140px;
+            left: -20px;
+            width: 42px;
+            height: 75px;
+            transform: rotate(-25deg) skewY(-8deg);
             transform-origin: bottom right;
         }
 
         .leaf.second {
-            bottom: 70px;
-            right: -18px;
-            width: 28px;
-            height: 55px;
-            transform: rotate(25deg) skewY(5deg);
+            bottom: 85px;
+            right: -20px;
+            width: 35px;
+            height: 62px;
+            transform: rotate(30deg) skewY(6deg);
             transform-origin: bottom left;
         }
 
+        /* Leaf movement on bloom */
         .bloom .leaf.first {
-            transform: rotate(-15deg) skewY(-3deg) translateX(-2px);
+            transform: rotate(-18deg) skewY(-4deg) translateX(-3px) scale(1.05);
         }
 
         .bloom .leaf.second {
-            transform: rotate(20deg) skewY(3deg) translateX(2px);
+            transform: rotate(24deg) skewY(3deg) translateX(3px) scale(1.05);
         }
 
+        /* ULTRA-REALISTIC BUD & PETALS */
         .bud {
             position: relative;
-            width: 36px;
-            height: 48px;
-            margin-top: -8px;
-            transition: all 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+            width: 42px;
+            height: 55px;
+            margin-top: -10px;
+            transition: all 1.3s cubic-bezier(0.25, 0.1, 0.25, 1);
             transform-origin: bottom center;
         }
 
         .bloom .bud {
-            transform: scale(1.15) rotate(-1deg);
+            transform: scale(1.18) rotate(-1.5deg);
         }
 
+        /* Realistic flower center */
+        .flower-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle, #ffeb3b 0%, #fbc02d 40%, #f57f17 70%, #e65100 100%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 4px 12px rgba(255,235,59,0.6));
+            opacity: 0;
+            transition: all 0.8s 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .bloom .flower-center {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* ULTRA-REALISTIC PETALS */
         .petal {
             position: absolute;
-            background: linear-gradient(145deg, #ff4d6d, #ff8a9a, #ffb3c6);
-            border-radius: 70% 70% 70% 70% / 60% 60% 50% 50%;
-            filter: drop-shadow(0 6px 20px rgba(255,77,109,0.5));
-            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            transform-origin: bottom 8px center;
-            clip-path: ellipse(60% 50% at 50% 50%);
+            background: linear-gradient(155deg, #ff4d6d 0%, #ff8a9a 30%, #ffb3c6 70%, #ffd1dc 100%);
+            border-radius: 80% 80% 80% 80% / 65% 65% 55% 55%;
+            filter: drop-shadow(0 8px 25px rgba(255,77,109,0.6));
+            transition: all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: bottom 10px center;
+            clip-path: ellipse(65% 55% at 50% 50%);
+            overflow: hidden;
+        }
+
+        .petal::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 20%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.5) 0%, transparent 60%);
+            border-radius: 50%;
+            opacity: 0.6;
         }
 
         .petal:nth-child(1) { 
-            top: 0;
+            top: 2px;
             left: 50%;
-            width: 26px;
-            height: 34px;
-            margin-left: -13px;
-            transform: rotate(0deg) scaleY(0.2) scaleX(0.8) translateY(25px);
+            width: 30px;
+            height: 38px;
+            margin-left: -15px;
+            transform: rotate(0deg) scaleY(0.15) scaleX(0.75) translateY(30px);
         }
 
         .petal:nth-child(2) { 
-            top: 8px;
-            left: 50%;
-            width: 24px;
-            height: 32px;
-            margin-left: -12px;
-            transform: rotate(125deg) scaleY(0.2) scaleX(0.8) translateY(22px);
-        }
-
-        .petal:nth-child(3) { 
-            top: 4px;
+            top: 10px;
             left: 50%;
             width: 28px;
             height: 36px;
             margin-left: -14px;
-            transform: rotate(235deg) scaleY(0.2) scaleX(0.8) translateY(28px);
+            transform: rotate(128deg) scaleY(0.15) scaleX(0.75) translateY(28px);
+        }
+
+        .petal:nth-child(3) { 
+            top: 6px;
+            left: 50%;
+            width: 32px;
+            height: 40px;
+            margin-left: -16px;
+            transform: rotate(238deg) scaleY(0.15) scaleX(0.75) translateY(32px);
         }
 
         .bloom .petal:nth-child(1) { 
             transform: rotate(0deg) scaleY(1) scaleX(1) translateY(0);
-            filter: drop-shadow(0 0 25px rgba(255,77,109,0.7));
-            background: linear-gradient(145deg, #ff4d6d, #ff8a9a, #ffc1d5);
+            filter: drop-shadow(0 0 30px rgba(255,77,109,0.8));
+            background: linear-gradient(155deg, #ff4d6d 0%, #ff8a9a 25%, #ffb3c6 60%, #ffd9e6 100%);
         }
 
         .bloom .petal:nth-child(2) { 
-            transform: rotate(125deg) scaleY(1) scaleX(1) translateY(0);
-            filter: drop-shadow(0 0 25px rgba(255,77,109,0.7));
-            background: linear-gradient(145deg, #ff4d6d, #ff8a9a, #ffc1d5);
+            transform: rotate(128deg) scaleY(1) scaleX(1) translateY(0);
+            filter: drop-shadow(0 0 30px rgba(255,77,109,0.8));
+            background: linear-gradient(155deg, #ff4d6d 0%, #ff8a9a 25%, #ffb3c6 60%, #ffd9e6 100%);
         }
 
         .bloom .petal:nth-child(3) { 
-            transform: rotate(235deg) scaleY(1) scaleX(1) translateY(0);
-            filter: drop-shadow(0 0 25px rgba(255,77,109,0.7));
-            background: linear-gradient(145deg, #ff4d6d, #ff8a9a, #ffc1d5);
+            transform: rotate(238deg) scaleY(1) scaleX(1) translateY(0);
+            filter: drop-shadow(0 0 30px rgba(255,77,109,0.8));
+            background: linear-gradient(155deg, #ff4d6d 0%, #ff8a9a 25%, #ffb3c6 60%, #ffd9e6 100%);
         }
 
         /* Glassmorphism center glow */
@@ -205,13 +279,14 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 20px;
-            height: 20px;
-            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
             border-radius: 50%;
             transform: translate(-50%, -50%) scale(0);
-            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            backdrop-filter: blur(10px);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(12px);
+            z-index: 2;
         }
 
         .bloom .bud::before {
@@ -220,27 +295,22 @@
 
         @keyframes sway {
             0%, 100% { transform: translateX(0) rotate(0deg); }
-            33% { transform: translateX(1px) rotate(1.5deg); }
-            66% { transform: translateX(-1px) rotate(-1.5deg); }
+            25% { transform: translateX(1px) rotate(1deg); }
+            50% { transform: translateX(0.5px) rotate(0.5deg); }
+            75% { transform: translateX(-0.5px) rotate(-0.8deg); }
         }
 
         @keyframes bloom-glow {
             0% { 
-                filter: drop-shadow(0 0 10px rgba(255,77,109,0.3));
-                background: linear-gradient(145deg, #ff4d6d, #ff8a9a);
+                filter: drop-shadow(0 0 12px rgba(255,77,109,0.4));
             }
             100% { 
-                filter: drop-shadow(0 0 35px rgba(255,77,109,0.8));
-                background: linear-gradient(145deg, #ff4d6d, #ff8a9a, #ffb3c6);
+                filter: drop-shadow(0 0 40px rgba(255,77,109,0.9));
             }
         }
 
         .bloom .stem, .bloom .bud { 
-            animation: bloom-glow 1.5s ease-out forwards;
-        }
-
-        .bloom .stem::after {
-            animation-duration: 3s;
+            animation: bloom-glow 1.8s ease-out forwards;
         }
 
         .button {
@@ -323,36 +393,42 @@
             }
         }
 
-        /* Responsive */
+        /* Responsive - VERTICAL LAYOUT */
         @media (max-width: 768px) {
             .bouquet {
-                gap: 12px;
-                min-height: 350px;
+                gap: 30px;
+                min-height: 500px;
+            }
+            .flower-row {
+                gap: 18px;
+                max-width: 350px;
             }
             .stem {
-                height: 160px;
+                height: 200px;
             }
             .leaf.first {
-                bottom: 90px;
-                width: 28px;
-                height: 50px;
+                bottom: 105px;
+                width: 32px;
+                height: 58px;
+                left: -16px;
             }
             .leaf.second {
-                bottom: 55px;
-                width: 22px;
-                height: 42px;
+                bottom: 65px;
+                width: 26px;
+                height: 48px;
+                right: -16px;
             }
             .bud {
-                width: 30px;
-                height: 40px;
+                width: 34px;
+                height: 44px;
             }
             .petal {
-                width: 22px !important;
-                height: 28px !important;
+                width: 24px !important;
+                height: 30px !important;
             }
-            .petal:nth-child(1) { margin-left: -11px; }
-            .petal:nth-child(2) { margin-left: -10px; }
-            .petal:nth-child(3) { margin-left: -12px; }
+            .petal:nth-child(1) { margin-left: -12px; }
+            .petal:nth-child(2) { margin-left: -11px; }
+            .petal:nth-child(3) { margin-left: -13px; }
             .button {
                 font-size: 16px;
                 padding: 14px 28px;
@@ -364,7 +440,6 @@
             }
         }
 
-        /* Brighten background on bloom */
         body.bloomed {
             background: linear-gradient(135deg, #0c0c1a 0%, #1a0a1a 50%, #000000 100%);
         }
@@ -373,13 +448,11 @@
             opacity: 0.8;
         }
 
-        /* Typing effect */
         .typing {
             border-right: 2px solid #ff4d6d;
             overflow: hidden;
         }
 
-        /* Hidden YouTube player */
         #youtube-player {
             position: absolute;
             top: -9999px;
@@ -392,83 +465,97 @@
 <body>
     <div class="hearts" id="hearts"></div>
     <div class="bouquet" id="bouquet">
-        <!-- 6 Ultra-luxury Tulips with glassmorphism glow -->
-        <div class="tulip" style="--delay: 0s; --scale: 0.95">
-            <div class="stem">
-                <div class="leaf first"></div>
-                <div class="leaf second"></div>
+        <!-- VERTICAL LAYOUT - 3 ROWS OF 2 TULIPS EACH -->
+        <div class="flower-row">
+            <div class="tulip" style="--delay: 0s; --scale: 0.95">
+                <div class="stem">
+                    <div class="leaf first"></div>
+                    <div class="leaf second"></div>
+                </div>
+                <div class="bud">
+                    <div class="flower-center"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
             </div>
-            <div class="bud">
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-            </div>
-        </div>
-        <div class="tulip" style="--delay: 0.15s; --scale: 1">
-            <div class="stem">
-                <div class="leaf first"></div>
-                <div class="leaf second"></div>
-            </div>
-            <div class="bud">
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-            </div>
-        </div>
-        <div class="tulip" style="--delay: 0.3s; --scale: 0.92">
-            <div class="stem">
-                <div class="leaf first"></div>
-                <div class="leaf second"></div>
-            </div>
-            <div class="bud">
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
+            <div class="tulip" style="--delay: 0.2s; --scale: 1">
+                <div class="stem">
+                    <div class="leaf first"></div>
+                    <div class="leaf second"></div>
+                </div>
+                <div class="bud">
+                    <div class="flower-center"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
             </div>
         </div>
-        <div class="tulip" style="--delay: 0.45s; --scale: 1.05">
-            <div class="stem">
-                <div class="leaf first"></div>
-                <div class="leaf second"></div>
+
+        <div class="flower-row">
+            <div class="tulip" style="--delay: 0.4s; --scale: 0.92">
+                <div class="stem">
+                    <div class="leaf first"></div>
+                    <div class="leaf second"></div>
+                </div>
+                <div class="bud">
+                    <div class="flower-center"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
             </div>
-            <div class="bud">
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
+            <div class="tulip" style="--delay: 0.6s; --scale: 1.03">
+                <div class="stem">
+                    <div class="leaf first"></div>
+                    <div class="leaf second"></div>
+                </div>
+                <div class="bud">
+                    <div class="flower-center"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
             </div>
         </div>
-        <div class="tulip" style="--delay: 0.6s; --scale: 0.98">
-            <div class="stem">
-                <div class="leaf first"></div>
-                <div class="leaf second"></div>
+
+        <div class="flower-row">
+            <div class="tulip" style="--delay: 0.8s; --scale: 0.98">
+                <div class="stem">
+                    <div class="leaf first"></div>
+                    <div class="leaf second"></div>
+                </div>
+                <div class="bud">
+                    <div class="flower-center"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
             </div>
-            <div class="bud">
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-            </div>
-        </div>
-        <div class="tulip" style="--delay: 0.75s; --scale: 0.97">
-            <div class="stem">
-                <div class="leaf first"></div>
-                <div class="leaf second"></div>
-            </div>
-            <div class="bud">
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
+            <div class="tulip" style="--delay: 1s; --scale: 0.97">
+                <div class="stem">
+                    <div class="leaf first"></div>
+                    <div class="leaf second"></div>
+                </div>
+                <div class="bud">
+                    <div class="flower-center"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
             </div>
         </div>
     </div>
-    <button class="button" id="bloomBtn">Click me!!🌷</button>
-   <div class="message" id="message">
+    <button class="button" id="bloomBtn">Tap to Bloom! 🌷</button>
+    <div class="message" id="message">
         <h1>Happy Monthsary, Love! 🌷</h1>
         <p>Thank you for making every day special. Just like these tulips blooming, our love keeps growing stronger each day. You're my favorite person, my everything. I love you so much! 💕</p>
     </div>
     <div id="youtube-player"></div>
 
     <script>
-        // YouTube API setup for audio only
+        // YouTube API setup
         let player;
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('youtube-player', {
@@ -489,17 +576,14 @@
             });
         }
 
-        function onPlayerReady(event) {
-            // Player ready, don't autoplay
-        }
+        function onPlayerReady(event) {}
 
-        // Load YouTube API
         const tag = document.createElement('script');
         tag.src = "https://www.youtube.com/iframe_api";
         const firstScriptTag = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-        // Bloom interaction - Individual tap support + button
+        // Bloom interaction
         const btn = document.getElementById('bloomBtn');
         const bouquet = document.getElementById('bouquet');
         const body = document.body;
@@ -508,15 +592,12 @@
         let bloomedCount = 0;
         const totalTulips = 6;
 
-        // Individual tulip tap
-        document.querySelectorAll('.tulip').forEach((tulip, index) => {
+        document.querySelectorAll('.tulip').forEach((tulip) => {
             tulip.addEventListener('click', () => {
                 if (!tulip.classList.contains('bloom')) {
                     tulip.classList.add('bloom');
                     bloomedCount++;
-                    
-                    // Bloom glow effect
-                    tulip.style.filter = 'drop-shadow(0 0 30px rgba(255,77,109,0.6))';
+                    tulip.style.filter = 'drop-shadow(0 0 35px rgba(255,77,109,0.7))';
                     
                     if (bloomedCount === totalTulips) {
                         completeBloom();
@@ -533,12 +614,12 @@
                 setTimeout(() => {
                     tulip.classList.add('bloom');
                     bloomedCount++;
-                    tulip.style.filter = 'drop-shadow(0 0 30px rgba(255,77,109,0.6))';
+                    tulip.style.filter = 'drop-shadow(0 0 35px rgba(255,77,109,0.7))';
                     
                     if (bloomedCount === totalTulips) {
                         completeBloom();
                     }
-                }, index * 180);
+                }, index * 220);
             });
         });
 
@@ -547,7 +628,7 @@
             setTimeout(() => {
                 message.classList.add('bloomed');
                 typeWriter(message);
-            }, 800);
+            }, 1000);
 
             if (player && player.playVideo) {
                 player.playVideo();
@@ -557,7 +638,7 @@
         }
 
         function createHearts() {
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < 25; i++) {
                 setTimeout(() => {
                     const heart = document.createElement('div');
                     heart.className = 'heart';
@@ -566,7 +647,7 @@
                     heart.style.animationDelay = Math.random() * 0.5 + 's';
                     heartsContainer.appendChild(heart);
                     setTimeout(() => heart.remove(), 3000);
-                }, i * 80);
+                }, i * 90);
             }
         }
 
@@ -582,18 +663,17 @@
                     clearInterval(timer);
                     element.classList.remove('typing');
                 }
-            }, 70);
+            }, 65);
         }
 
-        // Entrance animation with luxury feel
         window.addEventListener('load', () => {
             bouquet.style.opacity = '0';
-            bouquet.style.transform = 'scale(0.7) translateY(30px) rotateX(10deg)';
-            bouquet.style.transition = 'all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            bouquet.style.transform = 'scale(0.65) translateY(40px) rotateX(15deg)';
+            bouquet.style.transition = 'all 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
             setTimeout(() => {
                 bouquet.style.opacity = '1';
                 bouquet.style.transform = 'scale(1) translateY(0) rotateX(0deg)';
-            }, 300);
+            }, 400);
         });
     </script>
 </body>
